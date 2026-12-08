@@ -20,6 +20,11 @@ export const orderEndpoints: ApiEndpoint[] = [
         value: "customerName, customerPhone, shippingAddress",
         description: "Obrigatórios no checkout integrado; não envie merchantCode.",
       },
+      {
+        label: "Itens",
+        value: "productId, quantity, customNote",
+        description: "De 1 a 50 itens no carrinho; cada produto é único e quantity vai de 1 a 50. customNote é opcional.",
+      },
     ],
     request: `curl -X POST "${API_BASE_URL}orders/checkout" \\
   -H "Content-Type: application/json" \\
@@ -28,7 +33,8 @@ export const orderEndpoints: ApiEndpoint[] = [
     "items": [
       {
         "productId": "3e56c479-fc2c-4c63-a6b8-e6f674d81b22",
-        "quantity": 1
+        "quantity": 1,
+        "customNote": "Opção opcional para observações do produto"
       }
     ],
     "customerName": "Cliente Exemplo",
@@ -122,8 +128,8 @@ export const orderEndpoints: ApiEndpoint[] = [
       },
       {
         label: "Body",
-        value: "attemptKey, token, paymentMethodId, installments",
-        description: "token é gerado pelo SDK do Mercado Pago; nunca envie dados brutos do cartão.",
+        value: "attemptKey, token, paymentMethodId, installments, issuerId",
+        description: "attemptKey identifica a tentativa; issuerId é opcional. token é gerado pelo SDK do Mercado Pago; nunca envie dados brutos do cartão.",
       },
     ],
     request: `curl -X POST "${API_BASE_URL}orders/6f630fb3-fdcc-4a73-b509-24d2ac4f83e0/payments/card" \\
@@ -132,7 +138,8 @@ export const orderEndpoints: ApiEndpoint[] = [
     "attemptKey": "d17f1284-74fc-46bc-95f2-27ad34f08ea2",
     "token": "<token-gerado-pelo-sdk>",
     "paymentMethodId": "visa",
-    "installments": 1
+    "installments": 1,
+    "issuerId": "<identificador-opcional-da-emissora>"
   }'`,
     response: `{
   "id": "6f630fb3-fdcc-4a73-b509-24d2ac4f83e0",
