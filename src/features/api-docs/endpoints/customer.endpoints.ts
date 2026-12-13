@@ -43,13 +43,10 @@ export const customerEndpoints: ApiEndpoint[] = [
   -H "Content-Type: application/json" \\
   -d '{"merchantCode":"${MERCHANT_CODE_TOKEN}","email":"cliente@example.com","password":"senha-segura"}'`,
     response: `{
-  "token": "<token-de-sessao>",
-  "user": {
-    "id": "1455943e-6757-4a14-85c1-4376d9531059",
-    "email": "cliente@example.com",
-    "name": "Cliente Exemplo",
-    "role": "CUSTOMER"
-  }
+  "id": "1455943e-6757-4a14-85c1-4376d9531059",
+  "email": "cliente@example.com",
+  "name": "Cliente Exemplo",
+  "role": "CUSTOMER"
 }`,
   },
   {
@@ -70,7 +67,7 @@ export const customerEndpoints: ApiEndpoint[] = [
   -H "Content-Type: application/json" \\
   -d '{"merchantCode":"${MERCHANT_CODE_TOKEN}","email":"cliente@example.com"}'`,
     response: `{
-  "message": "Email de recuperacao de senha enviado"
+  "message": "Email de recuperação de senha enviado"
 }`,
   },
   {
@@ -155,6 +152,6 @@ export const customOrderEndpoint: ApiEndpoint = {
   -H "Content-Type: application/json" \\
   -d '{"merchantCode":"${MERCHANT_CODE_TOKEN}","name":"Cliente Exemplo","email":"cliente@example.com","description":"Gostaria de obter mais informações sobre os produtos da loja."}'`,
   response: `{
-  "message": "<mensagem de sucesso>"
+  "message": "Email de encomenda enviado com sucesso"
 }`,
 };
