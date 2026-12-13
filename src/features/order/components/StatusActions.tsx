@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { ChevronDown, CircleHelp } from "lucide-react";
 import { Badge } from "@/shared/components/ui/badge";
 import {
@@ -6,6 +6,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
 import { OrderStatusColor, OrderStatusLabel } from "@/data/orders";
@@ -115,7 +116,7 @@ export const StatusActions = ({
                 type="button"
                 disabled={isSubmitting}
                 aria-label={`Alterar status do pedido. Status atual: ${OrderStatusLabel[status]}`}
-                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-input bg-background px-2 text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-input bg-background px-2 text-xs font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
               >
                 Alterar
                 <ChevronDown size={14} aria-hidden="true" />
@@ -123,21 +124,24 @@ export const StatusActions = ({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-72">
               <DropdownMenuLabel>Próxima ação</DropdownMenuLabel>
-              {transitionHelp.transitions.map((transition) => (
-                <DropdownMenuItem
-                  key={transition.status}
-                  onSelect={() => handleStatusAction(transition.status)}
-                  className="items-start"
-                >
-                  <span className="grid gap-1">
-                    <span className="font-medium">
-                      {actionLabels[transition.status]}
+              <DropdownMenuSeparator className="bg-border" />
+              {transitionHelp.transitions.map((transition, index) => (
+                <Fragment key={transition.status}>
+                  {index > 0 && <DropdownMenuSeparator className="bg-border" />}
+                  <DropdownMenuItem
+                    onSelect={() => handleStatusAction(transition.status)}
+                    className="items-start py-2 focus:bg-secondary focus:text-secondary-foreground"
+                  >
+                    <span className="grid gap-1">
+                      <span className="font-medium">
+                        {actionLabels[transition.status]}
+                      </span>
+                      <span className="text-xs">
+                        {transition.explanation}
+                      </span>
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      {transition.explanation}
-                    </span>
-                  </span>
-                </DropdownMenuItem>
+                  </DropdownMenuItem>
+                </Fragment>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
