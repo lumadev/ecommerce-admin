@@ -8,9 +8,16 @@ import { useAdminLayoutState } from "@/features/admin/hooks/useAdminLayoutState"
 import { AdminHeader } from "@/layout/components/AdminHeader";
 import { AdminPageContent } from "@/layout/components/AdminPageContent";
 
+const STORE_LINKS = [
+  { code: "ecommerce-3d", url: "https://ecommerce-3d-wes.vercel.app/" },
+];
+
 export const AdminLayout = () => {
   const layout = useAdminLayoutState();
   const isSuperAdmin = layout.user?.role === "SUPER_ADMIN";
+  const storeUrl = STORE_LINKS.find(
+    (store) => store.code === layout.merchantCode,
+  )?.url;
 
   return (
     <AdminTheme merchantCode={layout.themeMerchantCode}>
@@ -23,6 +30,7 @@ export const AdminLayout = () => {
               <AdminHeader
                 showAccountStore={!isSuperAdmin}
                 storeName={layout.user?.merchant?.name}
+                storeUrl={storeUrl}
                 onImpersonationChange={() => layout.setSelectedMerchant(null)}
                 storePicker={
                   layout.showStoreSelector ? (
