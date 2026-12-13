@@ -204,6 +204,11 @@ export const catalogEndpoints: ApiEndpoint[] = [
         value: "merchantCode",
         description: "Código da loja. Obrigatório.",
       },
+      {
+        label: "Mídias",
+        value: "thumbnailUrl, previewUrl",
+        description: "URLs otimizadas em product.media para listagem e pré-visualização.",
+      },
     ],
     request: `curl -X GET "${API_BASE_URL}highlights?merchantCode=${MERCHANT_CODE_TOKEN}" \\
   -H "Accept: application/json"`,
