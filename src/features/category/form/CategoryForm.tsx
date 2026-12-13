@@ -22,7 +22,7 @@ const CategoryForm = ({
 }: CategoryFormProps) => {
 
   return (
-    <div className="grid gap-6 py-5 md:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.2fr)] md:items-start">
+    <div className="grid gap-4 py-4 md:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.2fr)] md:items-start">
       <CategoryImageUploadField
         label="Foto da categoria (opcional)"
         value={form.url}
@@ -32,7 +32,7 @@ const CategoryForm = ({
         onRemove={() => onChange("picturePublicId", "")}
       />
 
-      <div className="grid gap-3">
+      <div className="grid gap-2.5">
         <div className="flex flex-col gap-2">
           <Label htmlFor="cat-name" className="text-sm font-medium">
             Nome <span className="text-xs font-normal text-muted-foreground">Obrigatório</span>
@@ -65,11 +65,11 @@ const CategoryForm = ({
           </Label>
           <Textarea
             id="cat-description"
-            rows={4}
+            rows={3}
             value={form.description}
             onChange={(e) => onChange("description", e.target.value)}
             placeholder={descriptionPlaceholder}
-            className="min-h-[140px] resize-y bg-background"
+            className="min-h-[100px] resize-y bg-background"
           />
         </div>
 
