@@ -192,10 +192,16 @@ const CreateProductDialog = ({
       open={open}
       onOpenChange={(isOpen) => !isOpen && void handleCancel()}
     >
-      <DialogContent className="flex h-[min(720px,calc(100dvh_-_1rem))] max-h-[calc(100dvh_-_1rem)] w-[calc(100%-1rem)] flex-col overflow-hidden border-border bg-card p-4 text-card-foreground sm:max-w-[960px] sm:p-6">
+      <DialogContent
+        className={`flex max-h-[calc(100dvh_-_1rem)] w-[calc(100%-1rem)] flex-col overflow-hidden border-border bg-card p-4 text-card-foreground sm:max-w-[960px] sm:p-6 ${
+          hasNoCategories ? "h-auto" : "h-[min(720px,calc(100dvh_-_1rem))]"
+        }`}
+      >
         <form
           onSubmit={handleSubmit}
-          className="flex min-h-0 flex-1 flex-col overflow-hidden"
+          className={`flex min-h-0 flex-1 flex-col ${
+            hasNoCategories ? "overflow-y-auto" : "overflow-hidden"
+          }`}
         >
           <DialogHeader className="shrink-0 border-b border-border pb-4">
             <DialogTitle className="text-xl">Novo Produto</DialogTitle>
@@ -206,7 +212,7 @@ const CreateProductDialog = ({
           </DialogHeader>
 
           {hasNoCategories ? (
-            <div className="min-h-0 flex-1 py-4">
+            <div className="shrink-0 py-4">
               <NoCategoriesNotice onNavigate={onClose} />
             </div>
           ) : (
