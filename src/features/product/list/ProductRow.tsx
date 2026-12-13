@@ -33,15 +33,19 @@ const ProductRow = ({ product, index, onEdit, onHistory, onRemove }: Props) => {
         <div className="flex items-center gap-3">
           {product.media?.[0]?.type === "video" ? (
             <img
-              src={product.media[0].poster ?? product.mediaUrls[0]}
+              src={product.media[0].thumbnailUrl ?? product.media[0].poster ?? product.mediaUrls[0]}
               alt={product.name}
+              loading="lazy"
+              decoding="async"
               className="h-10 w-10 rounded-md border border-border object-cover"
             />
           ) : (
             product.mediaUrls?.[0] && (
               <img
-                src={product.media?.[0]?.src ?? product.mediaUrls[0]}
+                src={product.media?.[0]?.thumbnailUrl ?? product.media?.[0]?.src ?? product.mediaUrls[0]}
                 alt={product.name}
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 rounded-md border border-border object-cover"
               />
             )

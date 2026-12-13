@@ -107,6 +107,7 @@ const ProductMediaGallery = ({ value, onChange, onUploadingChange, error }: Prop
             {
               src: uploaded.url,
               poster: uploaded.poster,
+              previewUrl: uploaded.previewUrl,
               publicId: uploaded.public_id,
               type: uploaded.media_type,
               format: uploaded.format,
@@ -233,15 +234,15 @@ const ProductMediaGallery = ({ value, onChange, onUploadingChange, error }: Prop
               <div className="relative aspect-square bg-muted">
                 {media.type === "image" ? (
                   <img
-                    src={media.src}
+                    src={media.previewUrl ?? media.src}
                     alt={`Mídia ${index + 1} do produto`}
                     className="h-full w-full object-cover"
                   />
                 ) : (
                   <>
-                    {media.poster ? (
+                    {media.previewUrl || media.poster ? (
                       <img
-                        src={media.poster}
+                        src={media.previewUrl ?? media.poster}
                         alt=""
                         className="h-full w-full object-cover"
                       />

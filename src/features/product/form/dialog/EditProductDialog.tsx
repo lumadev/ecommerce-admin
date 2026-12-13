@@ -10,6 +10,7 @@ import { Button } from "@/shared/components/ui/button/button";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { mediaUploadRepository } from "@/infra/media/mediaUploadRepository";
+import type { MediaRecord } from "@/infra/media/media.types";
 import { ProductListItem, UpdateProductData } from "../../types/product.types";
 import { ProductFormState } from "../../types/product-form.types";
 import { useProductCategories } from "../../hooks/useProductCategories";
@@ -33,7 +34,7 @@ const toFormState = (p: ProductListItem | null): ProductFormState => ({
   media: p
     ? (p.media?.length
         ? p.media
-        : p.mediaUrls.map((src, index) => ({
+        : p.mediaUrls.map<MediaRecord>((src, index) => ({
             src,
             type: p.mediaTypes?.[index] ?? "image",
             publicId: p.mediaPublicIds?.[index] ?? src,
@@ -41,6 +42,7 @@ const toFormState = (p: ProductListItem | null): ProductFormState => ({
       ).map((media, index) => ({
         src: media.src,
         poster: media.poster,
+        previewUrl: media.previewUrl,
         type: media.type,
         publicId: media.publicId ?? p.mediaPublicIds?.[index] ?? media.src,
         format: media.format,

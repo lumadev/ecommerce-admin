@@ -19,8 +19,8 @@ const ProductCard = ({ product, index, onEdit, onHistory, onRemove }: Props) => 
 
   const imageSrc =
     product.media?.[0]?.type === "video"
-      ? product.media[0].poster ?? product.mediaUrls[0]
-      : product.media?.[0]?.src ?? product.mediaUrls?.[0];
+      ? product.media[0].thumbnailUrl ?? product.media[0].poster ?? product.mediaUrls[0]
+      : product.media?.[0]?.thumbnailUrl ?? product.media?.[0]?.src ?? product.mediaUrls?.[0];
 
   const handleRemove = () => {
     void onRemove(product.id);
@@ -38,6 +38,8 @@ const ProductCard = ({ product, index, onEdit, onHistory, onRemove }: Props) => 
           <img
             src={imageSrc}
             alt={product.name}
+            loading="lazy"
+            decoding="async"
             className="h-14 w-14 shrink-0 rounded-md border border-border object-cover"
           />
         ) : (

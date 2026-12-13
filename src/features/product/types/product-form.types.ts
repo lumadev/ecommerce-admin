@@ -4,6 +4,7 @@ export interface ProductFormMedia {
   type: MediaType;
   src: string;
   poster?: string;
+  previewUrl?: string;
   publicId: string;
   format?: string;
   persisted: boolean;
