@@ -1,60 +1,55 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useCallback, useEffect, useState } from "react";
+import { usePagination } from "@/hooks/usePagination";
 import { useToast } from "@/hooks/use-toast";
+import { ITEMS_PER_PAGE, MAX_API_OFFSET } from "@/shared/pagination.constants";
 import { productRepository } from "../repositories/productRepository";
 import {
   CreateProductData,
-  ProductListItem,
   UpdateProductData,
 } from "../types/product.types";
 
+const PRODUCT_PAGE_SIZE = ITEMS_PER_PAGE;
+const MAX_PRODUCT_PAGE = Math.floor(MAX_API_OFFSET / PRODUCT_PAGE_SIZE) + 1;
+
 export const useProducts = () => {
   const { toast } = useToast();
-  const [productList, setProductList] = useState<ProductListItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [search, setSearchState] = useState("");
+  const [submittedSearch, setSubmittedSearch] = useState("");
 
   useEffect(() => {
-    const controller = new AbortController();
+    const timer = window.setTimeout(() => setSubmittedSearch(search), 350);
+    return () => window.clearTimeout(timer);
+  }, [search]);
 
-    const loadProducts = async () => {
-      setIsLoading(true);
+  const fetchPage = useCallback(
+    async (page: number, limit: number, signal: AbortSignal) => {
+      const result = await productRepository.findPage(page, submittedSearch, limit, signal);
+      return { items: result.products, total: result.pagination.totalResults };
+    },
+    [submittedSearch],
+  );
+  const handleLoadError = useCallback(() => {
+    toast({ description: "Não foi possível carregar os produtos." });
+  }, [toast]);
+  const {
+    items: productList, isLoading, hasError, page, setPage, total, totalPages, refresh,
+  } = usePagination({
+    fetchPage,
+    onError: handleLoadError,
+    enabled: search === submittedSearch,
+    pageSize: PRODUCT_PAGE_SIZE,
+    apiPageSize: PRODUCT_PAGE_SIZE,
+  });
 
-      try {
-        const products = await productRepository.findAll(controller.signal);
-        setProductList(products);
-      } catch (error) {
-        if (axios.isCancel(error)) {
-          return;
-        }
-
-        toast({ description: "Nao foi possível carregar os produtos." });
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    };
-
-    void loadProducts();
-
-    return () => {
-      controller.abort();
-    };
-  }, []);
+  const setSearch = (value: string) => {
+    setPage(1);
+    setSearchState(value);
+  };
 
   const updateProduct = async (id: string, data: UpdateProductData) => {
     try {
       const updated = await productRepository.update(id, data);
-
-      setProductList((prev) =>
-        prev.map((p) => {
-          if (p.id !== id) {
-            return p;
-          }
-          return updated;
-        })
-      );
-
+      refresh();
       toast({ variant: "success", description: "Produto atualizado com sucesso." });
       return updated;
     } catch (error) {
@@ -66,15 +61,10 @@ export const useProducts = () => {
   const createProduct = async (data: CreateProductData) => {
     try {
       const created = await productRepository.create(data);
-      const createdProduct: ProductListItem = {
-        ...created,
-        categories: [],
-      };
-
-      setProductList((prev) => [createdProduct, ...prev]);
-
+      setPage(1);
+      refresh();
       toast({ variant: "success", description: "Produto criado com sucesso." });
-      return createdProduct;
+      return created;
     } catch (error) {
       toast({ description: "Não foi possível criar o produto." });
       throw error;
@@ -84,8 +74,7 @@ export const useProducts = () => {
   const removeProduct = async (id: string) => {
     try {
       await productRepository.remove(id);
-      setProductList((prev) => prev.filter((p) => p.id !== id));
-
+      refresh();
       toast({ variant: "success", description: "Produto removido com sucesso." });
     } catch (error) {
       toast({ description: "Não foi possível remover o produto." });
@@ -95,7 +84,16 @@ export const useProducts = () => {
 
   return {
     productList,
-    isLoading,
+    isLoading: isLoading || search !== submittedSearch,
+    hasError,
+    page,
+    setPage,
+    search,
+    setSearch,
+    total,
+    totalPages: Math.min(totalPages, MAX_PRODUCT_PAGE),
+    hasLimitedResults: total > MAX_PRODUCT_PAGE * PRODUCT_PAGE_SIZE,
+    retry: refresh,
     updateProduct,
     createProduct,
     removeProduct,

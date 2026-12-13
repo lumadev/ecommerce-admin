@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_PAGE_SIZE } from "@/shared/pagination.constants";
 import { productRepository } from "../repositories/productRepository";
 import type { StockMovementPage } from "../types/product.types";
 
@@ -22,6 +23,7 @@ export const useStockMovements = (
         const data = await productRepository.findStockMovements(
           productId,
           page,
+          API_PAGE_SIZE,
           merchantCode,
           controller.signal,
         );

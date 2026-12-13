@@ -3,8 +3,8 @@ import { useOutletContext } from "react-router-dom";
 import { Plus, Search } from "lucide-react";
 import { Button } from "@/shared/components/ui/button/button";
 import { Input } from "@/shared/components/ui/input";
+import PaginationControls from "@/shared/components/PaginationControls";
 import { useProducts } from "./hooks/useProducts";
-import { useProductFilter } from "./hooks/useProductFilter";
 import { ProductListItem } from "./types/product.types";
 
 import ProductTableSkeleton from "./list/ProductTableSkeleton";
@@ -15,9 +15,11 @@ import CreateProductDialog from "./form/dialog/CreateProductDialog";
 import StockHistoryDialog from "./components/StockHistoryDialog";
 
 const AdminProducts = () => {
-  const { productList, isLoading, updateProduct, createProduct, removeProduct } = useProducts();
+  const {
+    productList, isLoading, hasError, page, setPage, search, setSearch, total, totalPages, hasLimitedResults,
+    retry, updateProduct, createProduct, removeProduct,
+  } = useProducts();
   const { merchantCode } = useOutletContext<{ merchantCode?: string }>();
-  const { search, setSearch, filteredProducts } = useProductFilter(productList);
 
   const [editingProduct, setEditingProduct] = useState<ProductListItem | null>(
     null
@@ -56,15 +58,39 @@ const AdminProducts = () => {
 
       {isLoading ? (
         <ProductTableSkeleton />
-      ) : filteredProducts.length === 0 ? (
+      ) : hasError ? (
+        <div role="alert" className="space-y-3">
+          <p className="text-sm text-destructive">Não foi possível carregar os produtos.</p>
+          <Button type="button" variant="outline" onClick={retry}>Tentar novamente</Button>
+        </div>
+      ) : productList.length === 0 ? (
         <p className="text-sm text-muted-foreground">Nenhum produto encontrado.</p>
       ) : (
         <ProductTable 
-          products={filteredProducts} 
+          products={productList}
           onEdit={setEditingProduct}
           onHistory={setHistoryProduct}
           onRemove={removeProduct}
         />
+      )}
+
+      {!hasError && totalPages > 1 && (
+        <PaginationControls
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          onPageChange={setPage}
+          label="Paginação de produtos"
+          singular="produto"
+          plural="produtos"
+          isLoading={isLoading}
+          className="mt-4 flex-wrap gap-3"
+        />
+      )}
+      {!hasError && hasLimitedResults && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Refine a busca para acessar os demais produtos.
+        </p>
       )}
 
       <EditProductDialog

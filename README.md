@@ -48,6 +48,11 @@ e integrações externas reutilizadas por diferentes funcionalidades ficam em
 Listagens paginadas podem usar `usePagination` em `src/hooks/usePagination.ts`.
 O hook recebe uma função estável `fetchPage(page, limit, signal)` que retorna
 `{ items, total }` e deve repassar o limite e o sinal de cancelamento à API.
+Para combinar páginas corretamente, a API deve respeitar o limite solicitado e
+manter uma ordenação consistente entre as requisições.
 Ele oferece página, total de páginas, carregamento, erro e atualização. Os
 tamanhos padrão da interface e da API ficam em
-`src/shared/pagination.constants.ts`.
+`src/shared/pagination.constants.ts` e podem ser sobrescritos por listagem.
+Para os controles de navegação, use `PaginationControls` em
+`src/shared/components/PaginationControls.tsx`, informando a página, o total e
+os rótulos da listagem.

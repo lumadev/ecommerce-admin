@@ -4,6 +4,7 @@ import {
   Product,
   ProductCategory,
   ProductListItem,
+  ProductPage,
   StockMovementPage,
   UpdateProductData,
 } from "../types/product.types";
@@ -48,6 +49,25 @@ export const productRepository = {
     return response.data.map(normalizeProductListItem);
   },
 
+  findPage: async (
+    page: number,
+    query: string,
+    limit: number,
+    signal?: AbortSignal,
+  ): Promise<ProductPage> => {
+    const response = await httpClientAuth.get<{
+      products: ApiProductListItem[];
+      pagination: ProductPage["pagination"];
+    }>(BASE_URL, {
+      params: { page, limit, q: query },
+      signal,
+    });
+    return {
+      products: response.data.products.map(normalizeProductListItem),
+      pagination: response.data.pagination,
+    };
+  },
+
   create: async (data: CreateProductData): Promise<Product> => {
     const response = await httpClientAuth.post<ApiProduct>(BASE_URL, data);
     return normalizeProduct(response.data);
@@ -61,12 +81,13 @@ export const productRepository = {
   findStockMovements: async (
     id: string,
     page: number,
+    limit: number,
     merchantCode: string | undefined,
     signal?: AbortSignal,
   ): Promise<StockMovementPage> => {
     const response = await httpClientAuth.get<StockMovementPage>(
       `${BASE_URL}/${id}/stock-movements`,
-      { params: { page, merchantCode }, signal },
+      { params: { page, limit, merchantCode }, signal },
     );
     return response.data;
   },

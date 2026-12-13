@@ -34,6 +34,16 @@ export interface ProductListItem extends Product {
   categories: ProductCategory[];
 }
 
+export interface ProductPage {
+  products: ProductListItem[];
+  pagination: {
+    page: number;
+    limit: number;
+    totalResults: number;
+    totalPages: number;
+  };
+}
+
 export interface CreateProductData {
   name: string;
   description?: string;
@@ -66,7 +76,5 @@ export interface StockMovement {
 
 export interface StockMovementPage {
   items: StockMovement[];
-  total: number;
-  page: number;
-  pageSize: number;
+  pagination: ProductPage["pagination"];
 }

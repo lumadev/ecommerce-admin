@@ -1,5 +1,7 @@
 import { ArrowDownLeft, ArrowUpRight, Loader2 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button/button";
+import PaginationControls from "@/shared/components/PaginationControls";
+import { MAX_API_OFFSET } from "@/shared/pagination.constants";
 import {
   Dialog,
   DialogContent,
@@ -28,8 +30,10 @@ const StockHistoryDialog = ({ product, merchantCode, onClose }: StockHistoryDial
     product.id,
     merchantCode,
   );
-  const totalPages = result ? Math.max(1, Math.ceil(result.total / result.pageSize)) : 1;
-  const showResults = !isLoading && !hasError && result?.page === page;
+  const maxPages = result ? Math.floor(MAX_API_OFFSET / result.pagination.limit) + 1 : 1;
+  const totalPages = result ? Math.max(1, Math.min(result.pagination.totalPages, maxPages)) : 1;
+  const maxResults = result ? maxPages * result.pagination.limit : 0;
+  const showResults = !isLoading && !hasError && result?.pagination.page === page;
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -92,16 +96,22 @@ const StockHistoryDialog = ({ product, merchantCode, onClose }: StockHistoryDial
         </div>
 
         {showResults && result && (
-          <div className="flex items-center justify-between gap-2 border-t border-border pt-4">
-            <Button type="button" variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
-              Anterior
-            </Button>
-            <span className="text-center text-sm text-muted-foreground">
-              Página {page} de {totalPages} · {result.total} {result.total === 1 ? "movimentação" : "movimentações"}
-            </span>
-            <Button type="button" variant="outline" size="sm" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
-              Próxima
-            </Button>
+          <div className="border-t border-border pt-4">
+            <PaginationControls
+              page={page}
+              totalPages={totalPages}
+              total={result.pagination.totalResults}
+              onPageChange={setPage}
+              label="Paginação do histórico de estoque"
+              singular="movimentação"
+              plural="movimentações"
+              className="gap-2"
+            />
+            {result.pagination.totalResults > maxResults && (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Apenas as primeiras {maxResults.toLocaleString("pt-BR")} movimentações estão disponíveis.
+              </p>
+            )}
           </div>
         )}
       </DialogContent>
