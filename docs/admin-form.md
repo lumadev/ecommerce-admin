@@ -114,6 +114,16 @@ os ícones.
 Não inclua a opção "Não selecionar" em seletores obrigatórios. Em seletores
 opcionais, ela pode ser oferecida para remover uma seleção existente.
 
+## Hover em opções de seleção
+
+Em seletores de formulários, mantenha o realce das opções suave e legível:
+prefira um fundo claro (`hover:bg-muted/70 hover:text-foreground` em listas
+personalizadas e `focus:bg-muted/70 focus:text-foreground` em `SelectItem`).
+Use `transition-colors` para suavizar a mudança. Evite realces fortes com
+`accent` e texto branco em opções, que podem reduzir o contraste. Aplique o
+padrão também a listas de seleção múltipla, como categorias, e às opções de
+variantes no formulário de produto.
+
 ## Formulário de produto
 
 O formulário do produto organiza os campos em abas de **Dados do produto**,

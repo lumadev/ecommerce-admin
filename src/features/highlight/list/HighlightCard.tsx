@@ -24,6 +24,10 @@ const HighlightCard = ({
 }: Props) => {
   const { product } = highlight;
   const formattedPrice = product.price.toFixed(2).replace(".", ",");
+  const imageSrc =
+    product.media?.[0]?.type === "video"
+      ? product.media[0].thumbnailUrl ?? product.media[0].poster ?? product.mediaUrls[0]
+      : product.media?.[0]?.thumbnailUrl ?? product.media?.[0]?.src ?? product.mediaUrls?.[0];
 
   const handleRemove = () => {
     void onRemove(highlight.id);
@@ -41,20 +45,19 @@ const HighlightCard = ({
         {highlight.position}
       </span>
 
-      {product.media?.[0]?.type === "video" ? (
+      {imageSrc ? (
         <img
-          src={product.media[0].poster ?? product.mediaUrls[0]}
+          src={imageSrc}
           alt={product.name}
-          className="h-14 w-14 shrink-0 rounded-md border border-border object-cover"
-        />
-      ) : product.mediaUrls?.[0] ? (
-        <img
-          src={product.media?.[0]?.src ?? product.mediaUrls[0]}
-          alt={product.name}
+          loading="lazy"
+          decoding="async"
           className="h-14 w-14 shrink-0 rounded-md border border-border object-cover"
         />
       ) : (
-        <div className="h-14 w-14 shrink-0 rounded-md border border-border bg-muted" />
+        <div
+          aria-hidden="true"
+          className="h-14 w-14 shrink-0 rounded-md border border-border bg-muted"
+        />
       )}
 
       <div className="min-w-0 flex-1">

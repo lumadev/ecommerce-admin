@@ -133,46 +133,52 @@ const AddHighlightDialog = ({ open, onClose, excludedProductIds, onLink }: Props
           )}
 
           {!isLoading &&
-            availableProducts.map((product) => (
-              <div
-                key={product.id}
-                className="flex items-center justify-between gap-3 rounded-md border border-border p-3"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  {product.media?.[0]?.type === "video" ? (
-                    <img
-                      src={product.media[0].poster ?? product.mediaUrls[0]}
-                      alt={product.name}
-                      className="h-12 w-12 shrink-0 rounded-md border border-border object-cover"
-                    />
-                  ) : product.mediaUrls?.[0] ? (
-                    <img
-                      src={product.media?.[0]?.src ?? product.mediaUrls[0]}
-                      alt={product.name}
-                      className="h-12 w-12 shrink-0 rounded-md border border-border object-cover"
-                    />
-                  ) : (
-                    <div className="h-12 w-12 shrink-0 rounded-md border border-border bg-muted" />
-                  )}
-                  <span className="truncate text-sm font-medium">
-                    {product.name}
-                  </span>
-                </div>
+            availableProducts.map((product) => {
+              const imageSrc =
+                product.media?.[0]?.type === "video"
+                  ? product.media[0].thumbnailUrl ?? product.media[0].poster ?? product.mediaUrls[0]
+                  : product.media?.[0]?.thumbnailUrl ?? product.media?.[0]?.src ?? product.mediaUrls?.[0];
 
-                <Button
-                  size="sm"
-                  className="shrink-0"
-                  onClick={() => void handleLink(product.id)}
-                  disabled={linkingId === product.id}
+              return (
+                <div
+                  key={product.id}
+                  className="flex items-center justify-between gap-3 rounded-md border border-border p-3"
                 >
-                  {linkingId === product.id ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    "Vincular"
-                  )}
-                </Button>
-              </div>
-            ))}
+                  <div className="flex min-w-0 items-center gap-3">
+                    {imageSrc ? (
+                      <img
+                        src={imageSrc}
+                        alt={product.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-12 w-12 shrink-0 rounded-md border border-border object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="h-12 w-12 shrink-0 rounded-md border border-border bg-muted"
+                      />
+                    )}
+                    <span className="truncate text-sm font-medium">
+                      {product.name}
+                    </span>
+                  </div>
+
+                  <Button
+                    size="sm"
+                    className="shrink-0"
+                    onClick={() => void handleLink(product.id)}
+                    disabled={linkingId === product.id}
+                  >
+                    {linkingId === product.id ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      "Vincular"
+                    )}
+                  </Button>
+                </div>
+              );
+            })}
         </div>
       </DialogContent>
     </Dialog>

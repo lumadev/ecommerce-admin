@@ -198,10 +198,19 @@ const ProductVariantsFields = ({
                   </SelectTrigger>
                   <SelectContent>
                     {!definition.isRequired && (
-                      <SelectItem value={EMPTY_OPTION}>Não selecionar</SelectItem>
+                      <SelectItem
+                        value={EMPTY_OPTION}
+                        className="transition-colors focus:bg-muted/70 focus:text-foreground"
+                      >
+                        Não selecionar
+                      </SelectItem>
                     )}
                     {definition.values.map((option) => (
-                      <SelectItem key={option.id} value={option.id}>
+                      <SelectItem
+                        key={option.id}
+                        value={option.id}
+                        className="transition-colors focus:bg-muted/70 focus:text-foreground"
+                      >
                         {option.value}
                       </SelectItem>
                     ))}

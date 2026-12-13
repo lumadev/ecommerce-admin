@@ -125,7 +125,7 @@ export function CategoriesSelect({
                     key={cat.id}
                     role="option"
                     aria-selected={checked}
-                    className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm hover:bg-accent hover:text-accent-foreground"
+                    className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm transition-colors hover:bg-muted/70 hover:text-foreground"
                     onClick={() => toggleCategory(cat.id, !checked)}
                   >
                     <Checkbox
